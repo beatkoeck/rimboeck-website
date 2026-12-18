@@ -59,6 +59,8 @@ Jede Stelle ist ein aufklappbarer Block `<details class="job" id="…">`.
   vergeben (klein, mit Bindestrich, z. B. `id="kranfahrer"`), Titel, Eckdaten, Aufgaben und
   Profil anpassen. Der Bewerben-Button bleibt ein `mailto:jobs@rimboeck-arnstorf.de` mit
   passendem Betreff (`?subject=Bewerbung%3A%20…`).
+  Daneben steht ein Button „Per WhatsApp“ (`https://wa.me/4987231216?text=…`) mit vorausgefülltem
+  Text „Hallo, ich interessiere mich für die Stelle als <Titel>.“ – bei neuen Stellen mitkopieren und anpassen.
 - **Stelle entfernen:** den ganzen `<details>`-Block löschen.
 - Direktlink auf eine Stelle: `https://rimboeck-arnstorf.de/jobs#<id>` (klappt die Stelle auf).
 
