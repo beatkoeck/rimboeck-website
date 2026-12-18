@@ -10,8 +10,9 @@ https://rimboeck-arnstorf.de. Kein WordPress, kein Build-Schritt, keine Datenban
   `.github/workflows/deploy.yml` automatisch per FTPS auf den All-Inkl-Webspace hoch
   (Dauer: 1–2 Minuten). Kein FileZilla mehr nötig.
 - Den Status sieht man im Tab **Actions** (grüner Haken = live).
-- Einmalig nötig unter *Settings → Secrets and variables → Actions*: Secrets `FTP_USERNAME`,
+- Einmalig nötig unter *Settings → Environments → all-inkl*: Secrets `FTP_USERNAME`,
   `FTP_PASSWORD` und die Variable `FTP_SERVER_DIR` (Zielordner, mit `/` am Ende).
+  Das Environment ist nur für `main` freigegeben, andere Branches kommen nicht an den FTP-Zugang.
 - Es werden nur geänderte Dateien hochgeladen. Dateien, die nur auf dem Server liegen
   (z. B. `.htaccess` für saubere URLs und www → ohne www), bleiben unangetastet.
 - `README.md`, `CLAUDE.md` und `.github/` werden nicht hochgeladen.
