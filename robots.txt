@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rimboeck-arnstorf.de/sitemap.xml
