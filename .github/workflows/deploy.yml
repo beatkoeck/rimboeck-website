@@ -1,0 +1,53 @@
+# Veroeffentlicht die Website automatisch auf dem All-Inkl-Webspace,
+# sobald etwas im Branch main landet. Kein FileZilla mehr noetig.
+#
+# Einmalig in GitHub einrichten (Settings > Secrets and variables > Actions):
+#   Secret   FTP_USERNAME    FTP-Benutzer bei All-Inkl
+#   Secret   FTP_PASSWORD    zugehoeriges Passwort
+#   Variable FTP_SERVER_DIR  Zielordner auf dem Server, mit / am Ende
+#                            (z. B. ./ bei einem eigenen FTP-Zugang fuer die Domain,
+#                             sonst z. B. rimboeck-arnstorf.de/)
+#
+# Hochgeladen werden nur geaenderte Dateien. Auf dem Server wird nichts geloescht,
+# was nicht vorher von hier hochgeladen wurde (.htaccess usw. bleiben unangetastet).
+
+name: Website auf All-Inkl veroeffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-all-inkl
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FTP_READY: ${{ secrets.FTP_PASSWORD != '' && secrets.FTP_USERNAME != '' }}
+    steps:
+      - name: Hinweis, falls FTP-Zugang fehlt
+        if: env.FTP_READY != 'true'
+        run: echo "::warning::FTP_USERNAME/FTP_PASSWORD fehlen noch - nichts hochgeladen. Bitte unter Settings > Secrets and variables > Actions eintragen."
+
+      - name: Dateien holen
+        if: env.FTP_READY == 'true'
+        uses: actions/checkout@v4
+
+      - name: Per FTPS zu All-Inkl hochladen
+        if: env.FTP_READY == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: w021600d.kasserver.com
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
+            CLAUDE.md
