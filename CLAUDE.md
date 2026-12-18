@@ -1,7 +1,8 @@
 # Anleitung für Claude – Website Rimböck Arnstorf
 
 Statische Website der Franz Rimböck Fuhrunternehmen GmbH (rimboeck-arnstorf.de).
-Gehostet über GitHub Pages: Alles, was im Branch `main` liegt, ist nach 1–2 Minuten live.
+Gehostet bei All-Inkl. Alles, was im Branch `main` landet, lädt eine GitHub Action automatisch
+hoch und ist nach 1–2 Minuten live (Status im Tab „Actions“).
 Kein Build-Schritt, kein CMS, keine Datenbank. Nur HTML, CSS und Bilder.
 
 ## Was du ändern darfst (ohne Freigabe)
@@ -18,7 +19,7 @@ Diese Dateien sind geschützt. Änderungen daran braucht die Freigabe von Beat (
 
 - `impressum.html`, `datenschutz.html` (rechtliche Seiten)
 - `style.css`, `app.js` (Design und Technik)
-- `CNAME`, `.nojekyll`, `.github/`, `robots.txt`, `sitemap.xml`, `README.md`, diese Datei
+- `.github/` (inkl. Deployment), `robots.txt`, `sitemap.xml`, `README.md`, diese Datei
 
 Auch in den erlaubten Dateien gilt: den `<head>`-Bereich (Meta-Tags, Search-Console-Tag,
 Canonical) und das Grundgerüst (Header, Navigation, Footer) nicht verändern.
@@ -32,7 +33,8 @@ Direkt auf `main` pushen ist gesperrt. Immer so:
 1. Neuen Branch anlegen, z. B. `inhalt/pflasterer-text`.
 2. Änderung machen, sinnvolle Commit-Nachricht auf Deutsch.
 3. Pull Request nach `main` öffnen und direkt mergen (für Inhalte ist keine Freigabe nötig).
-4. Nach 1–2 Minuten auf https://rimboeck-arnstorf.de prüfen, ob die Änderung live ist.
+4. Im Tab „Actions“ warten, bis das Hochladen grün ist, dann auf https://rimboeck-arnstorf.de
+   prüfen, ob die Änderung live ist.
 
 Fasst ein Pull Request eine geschützte Datei an, wartet er auf Beats Freigabe. Das ist so gewollt.
 

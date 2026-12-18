@@ -3,14 +3,18 @@
 Statische Website der Franz Rimböck Fuhrunternehmen GmbH, live unter
 https://rimboeck-arnstorf.de. Kein WordPress, kein Build-Schritt, keine Datenbank.
 
-## Hosting: GitHub Pages
+## Hosting und Veröffentlichung
 
-- Alles im Branch `main` wird automatisch veröffentlicht (Dauer: 1–2 Minuten).
-- Kein FTP/FileZilla mehr nötig.
-- Domain über die Datei `CNAME`. DNS liegt weiter bei All-Inkl (A-Records auf GitHub Pages,
-  `www` als CNAME auf `beatkoeck.github.io`). Die E-Mail-Postfächer bleiben bei All-Inkl.
-- `.nojekyll` sorgt dafür, dass GitHub die Dateien 1:1 ausliefert.
-- Saubere URLs ohne `.html` (`/leistungen`, `/jobs`) funktionieren auf GitHub Pages automatisch.
+- Die Website liegt weiter bei **All-Inkl** (Domain, DNS, SSL und E-Mail bleiben dort).
+- **GitHub ist die Quelle:** Alles, was im Branch `main` landet, lädt die GitHub Action
+  `.github/workflows/deploy.yml` automatisch per FTPS auf den All-Inkl-Webspace hoch
+  (Dauer: 1–2 Minuten). Kein FileZilla mehr nötig.
+- Den Status sieht man im Tab **Actions** (grüner Haken = live).
+- Einmalig nötig unter *Settings → Secrets and variables → Actions*: Secrets `FTP_USERNAME`,
+  `FTP_PASSWORD` und die Variable `FTP_SERVER_DIR` (Zielordner, mit `/` am Ende).
+- Es werden nur geänderte Dateien hochgeladen. Dateien, die nur auf dem Server liegen
+  (z. B. `.htaccess` für saubere URLs und www → ohne www), bleiben unangetastet.
+- `README.md`, `CLAUDE.md` und `.github/` werden nicht hochgeladen.
 
 ## Inhalt
 
@@ -27,14 +31,15 @@ sitemap.xml         Sitemap
 assets/             Logo, Bildmarke, Favicon, Fotos
 CLAUDE.md           Regeln für Änderungen mit Claude
 .github/CODEOWNERS  geschützte Dateien (nur mit Freigabe von @beatkoeck)
+.github/workflows/  automatisches Hochladen zu All-Inkl
 ```
 
 ## Wer darf was ändern?
 
 - **Inhalte** (Texte, Stellen, Bilder) dürfen Beat und Franz (`rimboeckfranz-ux`) ändern,
   auch mit Claude. Ablauf: Branch → Pull Request → mergen. Details in `CLAUDE.md`.
-- **Geschützte Dateien** (Impressum, Datenschutz, Design, Technik) brauchen die Freigabe von
-  Beat. Das regeln `.github/CODEOWNERS` und die Regel für den Branch `main`.
+- **Geschützte Dateien** (Impressum, Datenschutz, Design, Technik, Deployment) brauchen die
+  Freigabe von Beat. Das regeln `.github/CODEOWNERS` und die Regel für den Branch `main`.
 
 ## Kontakt-Adressen
 
