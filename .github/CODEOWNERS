@@ -1,0 +1,13 @@
+# Geschuetzte Dateien: Aenderungen daran brauchen die Freigabe von Beat (@beatkoeck).
+# Alle anderen Dateien (Inhalte) duerfen ohne Freigabe geaendert werden.
+/impressum.html    @beatkoeck
+/datenschutz.html  @beatkoeck
+/CNAME             @beatkoeck
+/.nojekyll         @beatkoeck
+/.github/          @beatkoeck
+/CLAUDE.md         @beatkoeck
+/README.md         @beatkoeck
+/style.css         @beatkoeck
+/app.js            @beatkoeck
+/robots.txt        @beatkoeck
+/sitemap.xml       @beatkoeck
