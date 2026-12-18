@@ -16,6 +16,8 @@ https://rimboeck-arnstorf.de. Kein WordPress, kein Build-Schritt, keine Datenban
 - Es werden nur geänderte Dateien hochgeladen. Dateien, die nur auf dem Server liegen
   (z. B. `.htaccess` für saubere URLs und www → ohne www), bleiben unangetastet.
 - `README.md`, `CLAUDE.md` und `.github/` werden nicht hochgeladen.
+- Nach Änderungen an `style.css` oder `app.js` die Versionsnummer `?v=…` in den fünf HTML-Seiten
+  hochzählen, damit Browser nicht die alte Datei aus dem Cache nehmen.
 
 ## Inhalt
 

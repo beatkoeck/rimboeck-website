@@ -22,7 +22,7 @@ Diese Dateien sind geschützt. Änderungen daran braucht die Freigabe von Beat (
 - `.github/` (inkl. Deployment), `robots.txt`, `sitemap.xml`, `README.md`, diese Datei
 
 Auch in den erlaubten Dateien gilt: den `<head>`-Bereich (Meta-Tags, Search-Console-Tag,
-Canonical) und das Grundgerüst (Header, Navigation, Footer) nicht verändern.
+Canonical, `style.css?v=…`) und das Grundgerüst (Header, Navigation, Footer) nicht verändern.
 Wenn eine Bitte eine geschützte Datei betrifft: nichts ändern, sondern sagen, dass Beat
 das freigeben muss.
 
